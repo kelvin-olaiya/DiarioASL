@@ -1,0 +1,73 @@
+<style>
+/* Add styles to the form container */
+.loginForm-container {
+  position: absolute;
+  left: 0px;
+  max-width: 300px;
+  padding: 16px;
+  background-color: white;
+}
+
+/* Full-width input fields */
+  input[type=text], input[type=password] {
+  width: 100%;
+  padding: 15px;
+  margin: 5px 0 22px 0;
+  border: none;
+  background: #f1f1f1;
+}
+
+input[type=text]:focus, input[type=password]:focus {
+  background-color: #ddd;
+  outline: none;
+}
+
+/* Set a style for the submit button */
+.btn {
+  background-color: #4CAF50;
+  color: white;
+  padding: 16px 20px;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  opacity: 0.9;
+}
+
+.btn:hover {
+  opacity: 1;
+}
+
+.login-sideText {
+  display: display-block;
+  font-size: 270px;
+  font-family: 'Monoton', cursive;
+  margin: auto;
+}
+</style>
+<!--<div class="jumbotron">
+			<h1>Diario di bordo</h1>
+</div>-->
+<div class="container">
+  <div class="row">
+    <div class="col-xs-12 col-sm-4">
+        <form>
+            <div class="loginForm-container">
+                <h1>Login</h1>
+        
+                <label for="username"><b>Username</b></label>
+                <input type="text" placeholder="Inserisci il tuo username" name="username" ng-model="user.username" required>
+        
+                <label for="psw"><b>Password</b></label>
+                <input type="password" placeholder="Inserisci la password" name="psw" ng-model="user.password" required>
+        
+                <button type="submit" class="btn" ng-click="login()">Accedi</button>
+            </div>
+         </form>
+    </div>
+    <div class="col-xs-12 col-sm-8">
+      <div class="login-sideText">
+        ASL
+      </div>
+    </div>
+  </div>
+</div>

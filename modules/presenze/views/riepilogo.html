@@ -1,0 +1,118 @@
+<div class="container-fluid">
+	<div class="container-fluid">
+		<div class="row">
+			<div class="col-sm-6">
+				<h3>Riepilogo presenze</h3>
+			</div>
+			<div class="col-sm-6 text-right">
+				<a href="#/dashboard" class="btn btn-default btn-lg">Torna alla dashboard</a>
+			</div>
+		</div>
+	</div>
+	<br>
+	
+	
+	<div class="container">
+		<button class="btn btn-md btn-primary" ng-click="newGiornata()" data-toggle="modal" data-target="#orariModal"><i class="fas fa-plus"></i></button>
+		<br><br>
+		<div ng-show="giornate.length != 0" class="table-responsive" style="max-height: 70vh">
+			<table class="table table-bordered table-hover text-center registroTable">
+				<thead>
+					<tr>
+						<th class="text-right">Data</th>
+						<th>Entrata mattino</th>
+						<th>Uscita mattino</th>
+						<th>Inizio Pausa</th>
+						<th>Fine Pausa</th>
+						<th>Entrata pomeriggio</th>
+						<th>Uscita pomeriggio</th>
+						<th></th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr ng-repeat="g in giornate track by $index">
+						<td class="text-right table-borderless">{{g.giorno.split('-').reverse().join('/')}}</td>
+						<td>{{g.entrata_mattino}}</td>
+						<td>{{g.uscita_mattino}}</td>
+						<td>{{g.pausa_inizio}}</td>
+						<td>{{g.pausa_fine}}</td>
+						<td>{{g.entrata_pomeriggio}}</td>
+						<td>{{g.uscita_pomeriggio}}</td>
+						<td class="text-left">
+							<button class="btn  btn-sm btn-primary" data-toggle="modal" data-target="#orariModal" ng-click="editGiornata(g.id)"><i class="fas fa-edit"></i></button>
+							<button class="btn  btn-sm btn-danger" ng-click="eliminaGiornata(g.id)"><i class="fas fa-trash"></i></button>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<div class="h3 text-center" ng-show="giornate.length == 0">Nessuna giornata registrata</div>
+	</div>
+</div>
+
+<div class="modal fade" id="orariModal">
+	<div class="modal-dialog modal-lg modal-dialog-centered">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4>Registra Giornata</h4>
+			</div>
+			<div class="modal-body">
+				<div class="container">
+					<div class="row">
+						<div class="col-sm-6 text-left">
+							<p>Dettagli della giornata</p>
+						</div>
+						<div class="col-sm-6 text-right">
+							Giorno: <input ng-model="giornata.data" js-datetimepicker style="display: inline-block;" format="DD/MM/YYYY" class="form-control text-right" type="text">
+						</div>
+					</div>
+				</div>
+				
+				<br>
+				<div >
+					<div class="table-responsive">
+						<table class="table table-bordered text-center">
+							<thead>
+								<tr>
+									<th>Entrata M</th>
+									<th>Uscita M</th>
+									<th>In. Pausa</th>
+									<th>Fi. Pausa</th>
+									<th>Entrata P</th>
+									<th>Uscita P</th>
+								</tr>
+							</thead>
+							
+							<tbody>
+								<tr>
+									<td>
+										<input ng-model="giornata.entrata_mattino" js-datetimepicker class="form-control"  type="text">
+									</td>
+									<td>
+										<input ng-model="giornata.uscita_mattino" js-datetimepicker class="form-control" type="text">
+									</td>
+									<td>
+										<input ng-model="giornata.pausa_inizio" js-datetimepicker class="form-control" type="text">
+									</td>
+									<td>
+										<input ng-model="giornata.pausa_fine" js-datetimepicker class="form-control" type="text">
+									</td>
+									<td>
+										<input ng-model="giornata.entrata_pomeriggio" js-datetimepicker class="form-control" type="text">
+									</td>
+									<td>
+										<input ng-model="giornata.uscita_pomeriggio" js-datetimepicker class="form-control" type="text">
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<button class="btn btn-default btn-md float-right" ng-click="registraGiornata()">Salva giornata</button>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button class="btn btn-sm btn-danger" data-dismiss="modal">Annulla</button>
+			</div>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,94 @@
+<h2 class="text-center">Dashboard</h2>
+
+<div class="container-fluid">
+	<h3>Nuovo</h3>
+	<div class="row">
+		<div class="col-sm-6 col-md-4" ng-repeat="a in activities">
+			<a data-target="#{{a.target}}" data-toggle="modal" ng-click="preparaModal()">
+				<div class="db-activity">
+					<div class="db-activity-icon">
+						<i class="{{a.icon}}"></i>
+					</div>
+					<div class="db-activity-title h3">
+						{{a.title}}
+					</div>
+					<div class="db-activity-description">
+						{{a.description}}
+					</div>
+				</div>
+			</a>
+		</div>
+	</div>
+	<hr>
+	<h3>Registro</h3>
+	<div class="row">
+		<div class="col-sm-6 col-md-4">
+			<div class="db-activity" id="stampaPDF" ng-click="stampaModello7()">
+				<div class="db-activity-icon">
+					<i class="fas fa-print"></i>
+				</div>
+				<div class="db-activity-title h3">
+					Stampa il mod. 7
+				</div>
+				<div class="db-activity-description">
+					Stampa il foglio presenze compilato
+				</div>
+			</div>
+		</div>
+		<div class="col-sm-6 col-md-4">
+			<div class="db-activity" ng-click="cambiaVista('/presenze')">
+				<div class="db-activity-icon">
+					<i class="fas fa-eye"></i>
+				</div>
+				<div class="db-activity-title h3">
+					Riepilogo presenze
+				</div>
+				<div class="db-activity-description">
+					Visualizza, aggiungi presenze non registrate, correggi eventuali errori
+				</div>
+			</div>
+		</div>
+		<div class="col-sm-6 col-md-4">
+			<div class="db-activity">
+				<div class="db-activity-icon">
+					<i class="fas fa-book"></i>
+				</div>
+				<div class="db-activity-title h3">
+					Diario
+				</div>
+				<div class="db-activity-description">
+					Leggi il tuo diario di bordo
+				</div>
+			</div>
+		</div>
+		<div class="col-sm-6 col-md-4">
+			<div class="db-activity">
+				<div class="db-activity-icon">
+					<i class="fas fa-check"></i>
+				</div>
+				<div class="db-activity-title h3">
+					Elenco attivita
+				</div>
+				<div class="db-activity-description">
+					Report delle attivita svolte in alternanza
+				</div>
+			</div>
+		</div>
+		<div class="col-sm-6 col-md-4" ng-click="viewInfo()">
+			<div class="db-activity">
+				<div class="db-activity-icon">
+					<i class="fas fa-info"></i>
+				</div>
+				<div class="db-activity-title h3">
+					informazioni
+				</div>
+				<div class="db-activity-description">
+					Informative generali sull'alternanza
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div  ng-include="'modules/dashboard/views/modals/inserisciEntrata.html'"></div>
+<div  ng-include="'modules/dashboard/views/modals/informazioni.html'"></div>

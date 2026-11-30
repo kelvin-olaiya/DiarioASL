@@ -1,0 +1,130 @@
+
+<div class="modal fade" id="orariModal">
+	<div class="modal-dialog modal-lg modal-dialog-centered">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4>Registra Giornata</h4>
+			</div>
+			<div class="modal-body">
+				<div class="content">
+					<div class="row">
+						<div class="col-sm-6 text-left">Dettagli della giornata</div>
+						<div class="col-sm-6 text-right">
+							<button class="btn btn-sm" ng-click="toggleInserimentoManuale()" ng-class="{'btn-success': !controls.inserimentoManuale, 
+								'btn-warning': controls.inserimentoManuale}">
+								<span ng-show="controls.inserimentoManuale">Indietro</span>
+								<span ng-show="!controls.inserimentoManuale">Insersci manualmente</span>
+							</button>
+						</div>
+					</div>
+				</div>
+				<br>
+				<div ng-show="!controls.inserimentoManuale">
+					<div class="table-responsive">
+						<table class="table table-bordered text-center">
+							<thead>
+								<tr>
+									<th>Data</th>
+									<th>Entrata M</th>
+									<th>Uscita M</th>
+									<th>In. Pausa</th>
+									<th>Fi. Pausa</th>
+									<th>Entrata P</th>
+									<th>Uscita P</th>
+									<th>Assente</th>
+								</tr>
+							</thead>
+							
+							<tbody>
+								<tr>
+									<td>
+										{{riepilogoGiornata.giorno ? riepilogoGiornata.giorno.split('-').reverse().join('/') : '-'}}
+									</td>
+									<td>
+										<span ng-show="riepilogoGiornata.entrata_mattino">{{riepilogoGiornata.entrata_mattino}}</span>
+										<button ng-show="!riepilogoGiornata.entrata_mattino" class="btn btn-primary btn-sm" ng-click="registra('EM')"><i class="fas fa-pen-fancy"></i></button>
+									</td>
+									<td>
+										<span ng-show="riepilogoGiornata.uscita_mattino">{{riepilogoGiornata.uscita_mattino}}</span>
+										<button ng-show="!riepilogoGiornata.uscita_mattino" class="btn btn-primary btn-sm" ng-click="registra('UM')"><i class="fas fa-pen-fancy"></i></button>
+									</td>
+									<td>
+										<span ng-show="riepilogoGiornata.pausa_inizio">{{riepilogoGiornata.pausa_inizio}}</span>
+										<button ng-show="!riepilogoGiornata.pausa_inizio" class="btn btn-primary btn-sm" ng-click="registra('PI')"><i class="fas fa-pen-fancy"></i></button>
+									</td>
+									<td>
+										<span ng-show="riepilogoGiornata.pausa_fine">{{riepilogoGiornata.pausa_fine}}</span>
+										<button ng-show="!riepilogoGiornata.pausa_fine" class="btn btn-primary btn-sm" ng-click="registra('PF')"><i class="fas fa-pen-fancy"></i></button>
+									</td>
+									<td>
+										<span ng-show="riepilogoGiornata.entrata_pomeriggio">{{riepilogoGiornata.entrata_pomeriggio}}</span>
+										<button ng-show="!riepilogoGiornata.entrata_pomeriggio" class="btn btn-primary btn-sm" ng-click="registra('EP')"><i class="fas fa-pen-fancy"></i></button>
+									</td>
+									<td>
+										<span ng-show="riepilogoGiornata.uscita_pomeriggio">{{riepilogoGiornata.uscita_pomeriggio}}</span>
+										<button ng-show="!riepilogoGiornata.uscita_pomeriggio" class="btn btn-primary btn-sm" ng-click="registra('UP')"><i class="fas fa-pen-fancy"></i></button>
+									</td>
+									<th>
+										<label class="switch">
+											<input type="checkbox">
+											<span class="slider round"></span>
+										</label>
+									</th>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+				
+				
+				<div ng-show="controls.inserimentoManuale">
+					<div class="table-responsive">
+						<table class="table table-bordered text-center">
+							<thead>
+								<tr>
+									<th>Data</th>
+									<th>Entrata M</th>
+									<th>Uscita M</th>
+									<th>In. Pausa</th>
+									<th>Fi. Pausa</th>
+									<th>Entrata P</th>
+									<th>Uscita P</th>
+								</tr>
+							</thead>
+							
+							<tbody>
+								<tr>
+									<td>
+										{{riepilogoGiornata.giorno ? riepilogoGiornata.giorno.split('-').reverse().join('/') : '-'}}
+									</td>
+									<td>
+										<input ng-model="giornata.entrata_mattino" js-datetimepicker class="form-control"  type="text">
+									</td>
+									<td>
+										<input ng-model="giornata.uscita_mattino" js-datetimepicker class="form-control" type="text">
+									</td>
+									<td>
+										<input ng-model="giornata.pausa_inizio" js-datetimepicker class="form-control" type="text">
+									</td>
+									<td>
+										<input ng-model="giornata.pausa_fine" js-datetimepicker class="form-control" type="text">
+									</td>
+									<td>
+										<input ng-model="giornata.entrata_pomeriggio" js-datetimepicker class="form-control" type="text">
+									</td>
+									<td>
+										<input ng-model="giornata.uscita_pomeriggio" js-datetimepicker class="form-control" type="text">
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<button class="btn btn-default btn-md float-right" ng-click="registraGiornata()">Salva giornata</button>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button class="btn btn-sm btn-danger" data-dismiss="modal">Annulla</button>
+			</div>
+		</div>
+	</div>
+</div>

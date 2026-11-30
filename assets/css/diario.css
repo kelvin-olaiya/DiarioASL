@@ -1,0 +1,226 @@
+.jumbotron {
+	background-color: #71ba88;
+}
+
+/*
+	Barra di navigazione
+*/
+header {
+    width: 100%;
+    height: 50vh;
+    background: url(../images/headers/3.jpg) no-repeat 50% 50%;
+    background-size: cover;
+}
+
+.logo {
+    position: fixed;
+    float: left;
+    margin: 16px 36px;
+    color: #fff;
+    font-weight: bold;
+    font-size: 24px;
+}
+
+nav {
+    position: fixed;
+    width: 100%;
+    z-index: 2;
+}
+
+nav ul {
+    list-style: none;
+    background: rgba(0, 0, 0, 0);
+    overflow: hidden;
+    color: #fff;
+    padding: 0;
+    text-align: center;
+    margin: 0;
+    transition: 1s;
+}
+
+nav.black ul {
+    background: #000;
+}
+
+nav ul li {
+    display: inline-block;
+    padding: 20px;
+}
+
+nav ul li a {
+   text-decoration: none;
+   color: #fff;
+   font-size: 20px;
+}
+
+.menu-icon {
+    width: 100%;
+    background: #000;
+    text-align: right;
+    box-sizing: border-box;
+    padding: 15px 24px;
+    cursor: pointer;
+    color: #fff;
+    display: none;
+}
+
+@media(max-width: 580px) {
+    .logo {
+        position: fixed;
+        top: 0;
+        margin-top: 16px;
+    }
+    
+    nav ul {
+        max-height: 0px;
+        background: #000;
+    }
+    
+    nav.black ul {
+        background: #000;
+    }
+    
+    .showing {
+        max-height: 20em;
+    }
+    
+    nav ul li {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 24px 0;
+        text-align: center;
+    }
+    
+    .menu-icon {
+        display: block;
+    }
+}
+
+
+
+/*.navbar {
+    padding-top: 15px;
+    padding-bottom: 15px;
+    border: 0;
+    border-radius: 0;
+    margin-bottom: 0;
+    font-size: 12px;
+    letter-spacing: 5px;
+    background-color: #71ba88;
+    position: relative;
+}
+
+.navbar > ul {
+    padding: 0px;
+}
+
+.navbar > a, .navbar > ul > li > a {
+    color: black;
+}
+
+
+.navbar-nav li {
+    color: white !important;
+}
+
+.navbar-nav li:hover > a {
+    color: white !important;
+}*/
+
+
+
+/*
+    Activity
+*/
+.db-activity {
+    padding: 5px;
+    margin: 10px;
+    border: 1px solid #eee;
+    border-radius: 7px;
+    text-align: center;
+}
+
+.db-activity:hover {
+    background-color: #f8fff7;
+    box-shadow: 5px 5px 25px 2px;
+}
+
+.db-activity:active {
+    box-shadow: 5px 5px 25px 2px;
+    transform: translateY(4px);
+}
+
+.db-activity > .db-activity-icon {
+    font-size: 50px;
+}
+
+db-activity > .db-activity-title{
+    font-size: 14px;
+}
+
+db-activity > .db-activity-description {
+    font-size: 10px;
+}
+
+/*
+ * Slider
+ */
+ 
+ /* The switch - the box around the slider */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+}
+
+/* Hide default HTML checkbox */
+.switch input {display:none;}
+
+/* The slider */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: #2196F3;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #2196F3;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(26px);
+  -ms-transform: translateX(26px);
+  transform: translateX(26px);
+}
+
+/* Rounded sliders */
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
