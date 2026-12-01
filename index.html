@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html ng-app="DiarioDiBordo" lang="it-IT">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>DiarioAsl</title>
+		<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" integrity="sha384-WskhaSGFgHYWDcbwN70/dfYBj47jz9qbsMId/iRN3ewGhXQFZCSftd1LZCfmhktB" crossorigin="anonymous">
+		<link rel="stylesheet" href="assets/js/bootstrap-datetimepicker/bootstrap-datetimepicker.min.css">
+		<link rel="stylesheet" href="assets/css/diario.css">
+		<link href="https://fonts.googleapis.com/css?family=Monoton" rel="stylesheet">
+		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.2.0/css/all.css" integrity="sha384-hWVjflwFxL6sNzntih27bfxkr27PmbbK/iSvJ+a4+0owXq79v+lsFkW54bOGbiDQ" crossorigin="anonymous">
+		<script src="assets/js/pdfmake/pdfmake.min.js"></script>
+		<script src="assets/js/pdfmake/vfs_fonts.js"></script>
+	</head>
+	<body>
+		<div ng-include="'modules/main/views/navigationBar.html'"></div>
+		<div ng-view></div>
+		<script src="assets/js/angular/angular-1.7.2/angular.min.js"></script>
+		<script src="assets/js/angular/angular-1.7.2/angular-cookies.min.js"></script>
+		<script src="assets/js/angular/angular-1.7.2/angular-route.min.js"></script>
+		<script src="assets/js/angular/angular-1.7.2/angular-touch.min.js"></script>
+		<script src="assets/js/angular/angular-1.7.2/angular-loader.min.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.26.11/dist/sweetalert2.all.min.js"></script>
+		
+		<script src="application/config.js"></script>
+		<script src="application/app.js"></script>
+		<script src="application/directives.js"></script>
+		<script src="application/services.js"></script>
+		
+		<script src="modules/main/mainController.js"></script>
+		
+		<script src="modules/login/loginController.js"></script>
+		<script src="modules/dashboard/dashboardController.js"></script>
+		<script src="modules/presenze/presenzeController.js"></script>
+		
+		<script src="https://code.jquery.com/jquery-2.1.4.js" integrity="sha256-siFczlgw4jULnUICcdm9gjQPZkw/YPDqhQ9+nAOScE4=" crossorigin="anonymous"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js" integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous"></script>
+		<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js" integrity="sha384-smHYKdLADwkXOn1EmN1qk/HfnUcbVRZyYmZ4qpPea6sjB/pTJ0euyQp0Mk8ck+5T" crossorigin="anonymous"></script>
+		
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.13.0/moment.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.37/js/bootstrap-datetimepicker.min.js"></script>
+	</body>
+</html>
